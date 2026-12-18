@@ -1,6 +1,6 @@
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import App from './App';
 import './styles.css';
-const root=document.getElementById('root');
-if(!root)throw new Error('Нет root');
-createRoot(root).render(<App/>);
+const root = document.getElementById('root');
+if (!root) throw new Error('Нет root');
+createRoot(root).render(<App />);

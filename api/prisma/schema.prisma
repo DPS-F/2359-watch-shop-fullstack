@@ -6,7 +6,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Один бренд и одна категория могут иметь много моделей часов.
 model Brand {
   id          Int     @id @default(autoincrement())
   name        String  @unique
@@ -30,7 +29,7 @@ model Watch {
   id          Int      @id @default(autoincrement())
   name        String
   description String
-  price       Int      // Целые рубли: без ошибок float.
+  price       Int     
   stock       Int      @default(0)
   movement    String
   diameter    Int
