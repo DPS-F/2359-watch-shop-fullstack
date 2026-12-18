@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Один бренд и одна категория могут иметь много моделей часов.
+model Brand {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  country     String
+  description String
+  watches     Watch[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Category {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String
+  watches     Watch[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Watch {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  price       Int      // Целые рубли: без ошибок float.
+  stock       Int      @default(0)
+  movement    String
+  diameter    Int
+  image       String
+  brandId     Int
+  categoryId  Int
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Restrict)
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([brandId])
+  @@index([categoryId])
+  @@unique([brandId, name])
+}
